@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Dera Karahi &amp; Grill menu</title>
+  <meta name="description" content="This page is not on the menu. Go back to the restaurant menu to browse dishes and order on WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23a8321c%22/%3E%3Cpath d=%22M10 28h44q-2 22-22 22T10 28z%22 fill=%22%23f2b33d%22/%3E%3C/svg%3E">
+  <!-- This page is self-contained (inline styles and art) because hosts such as
+       GitHub Pages serve it for any missing URL, including nested paths where
+       relative links to assets/ would break. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('dera-theme'); } catch (error) { /* storage blocked */ }
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; --bg: #faf6f1; --surface: #fff; --text: #221a15; --muted: #5f5249; --primary: #a8321c; --on-primary: #fff; --border: #e7ddd2; }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: #14100e; --surface: #1e1815; --text: #f4ece4; --muted: #c3b4a7; --primary: #ff8c6b; --on-primary: #2a0d05; --border: #3a2f28; }
+    * { box-sizing: border-box; }
+    body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { display: grid; flex: 1; place-items: center; padding: 2rem 1rem; text-align: center; }
+    .box { max-width: 30rem; }
+    svg { display: block; width: 9rem; height: auto; margin: 0 auto 1.25rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.2; }
+    p { margin: 0 0 1rem; color: var(--muted); }
+    [lang="ur"] { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+    .button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.2rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+    .button.primary { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+    a { color: var(--primary); }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    footer { padding: 1.5rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="box">
+      <svg viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+        <ellipse cx="60" cy="62" rx="54" ry="14" fill="none" stroke="currentColor" stroke-width="3"/>
+        <ellipse cx="60" cy="60" rx="38" ry="8" fill="none" stroke="currentColor" stroke-width="2" opacity=".4"/>
+        <path d="M44 26q-4-6 0-12M60 26q-4-6 0-12M76 26q-4-6 0-12" fill="none" stroke="#d99a1e" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h1>This page is not on the menu</h1>
+      <p>The link may be old or mistyped. The full menu is one tap away.</p>
+      <p lang="ur" dir="rtl">یہ صفحہ مینو میں موجود نہیں۔ پورا مینو دیکھنے کے لیے نیچے دبائیں۔</p>
+      <div class="actions">
+        <a class="button primary" href="index.html" data-root-link>Open the menu</a>
+        <button type="button" class="button" id="go-back">Go back</button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a> · <a href="https://github.com/asimcreative/restaurant-menu-qr-template">Source on GitHub</a></p>
+  </footer>
+  <script>
+    (function () {
+      // This page can be served for a nested missing URL, where relative links
+      // break. On a GitHub Pages project site the menu lives under /<repo>/, and
+      // the local preview server serves it from /. Other hosts keep the
+      // relative links; change root below if you deploy to a subfolder.
+      var host = location.hostname;
+      var root = null;
+      if (/\.github\.io$/.test(host)) {
+        var first = location.pathname.split('/')[1];
+        root = first && first !== '404.html' ? '/' + first + '/' : '/';
+      } else if (host === 'localhost' || host === '127.0.0.1') {
+        root = '/';
+      }
+      if (root) {
+        document.querySelectorAll('[data-root-link]').forEach(function (link) {
+          link.href = root + link.getAttribute('href');
+        });
+      }
+      var back = document.getElementById('go-back');
+      if (history.length < 2) back.hidden = true;
+      back.addEventListener('click', function () { history.back(); });
+    })();
+  </script>
+</body>
+</html>

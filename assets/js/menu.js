@@ -10,7 +10,7 @@ import {
   emptyCart, addToCart, setQuantity, removeLine, priceCart, sanitizeCart, parseTable,
   startingPrice, hasOptions, unitPrice, clampQty, itemCount, lineKey, MAX_QTY,
 } from './lib/cart.js';
-import { buildOrderMessage, whatsappUrl } from './lib/whatsapp.js';
+import { buildOrderMessage, whatsappUrl, normalizeWhatsAppNumber } from './lib/whatsapp.js';
 
 const ICONS = 'assets/img/icons.svg';
 const FOOD = 'assets/img/food.svg';
@@ -576,6 +576,12 @@ export async function start() {
     return null;
   }
   state.lang = initialLang();
+  const phone = $('#phone-link');
+  const phoneDigits = normalizeWhatsAppNumber(state.menu.restaurant.phone);
+  if (phoneDigits) {
+    phone.href = `tel:+${phoneDigits}`;
+    phone.textContent = state.menu.restaurant.phone;
+  }
   restoreOrder();
   updateTableBadge();
   translatePage();

@@ -898,13 +898,32 @@
 
 .order-note {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
-.sheet-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.6rem;
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link-button .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.link-button:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
 }
 
 a.button[aria-disabled="true"] {

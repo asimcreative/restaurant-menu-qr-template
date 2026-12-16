@@ -179,6 +179,7 @@
           <div id="tax-row" hidden><dt id="tax-label">Tax</dt><dd id="cart-tax"></dd></div>
           <div class="grand"><dt data-i18n="total">Total</dt><dd id="cart-total"></dd></div>
         </dl>
+        <button type="button" class="link-button" id="clear-order"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-trash"></use></svg><span data-i18n="clearOrder">Clear order</span></button>
         <div class="order-form" id="order-form">
           <div class="field">
             <label for="order-table" data-i18n="tableLabel">Table number</label>
@@ -201,13 +202,10 @@
       </div>
       <div class="sheet-foot">
         <p class="order-note" data-i18n="orderNote">Your order opens in WhatsApp as a message. Send it and a waiter will confirm.</p>
-        <div class="sheet-actions">
-          <a class="button button-whatsapp" id="send-order" href="https://wa.me/923000000000" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chat"></use></svg>
-            <span data-i18n="sendWhatsApp">Send order on WhatsApp</span>
-          </a>
-          <button type="button" class="button button-ghost" id="clear-order" data-i18n="clearOrder">Clear order</button>
-        </div>
+        <a class="button button-whatsapp button-block" id="send-order" href="https://wa.me/923000000000" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chat"></use></svg>
+          <span data-i18n="sendWhatsApp">Send order on WhatsApp</span>
+        </a>
       </div>
     </div>
   </dialog>

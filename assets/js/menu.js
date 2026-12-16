@@ -1,14 +1,19 @@
 // Menu page: renders dishes from data/menu.json, search, filter chips,
-// category tabs with scroll-spy, and the theme switch.
+// category tabs with scroll-spy, the dish dialog, the order (cart) sheet that
+// sends the order on WhatsApp, and the theme switch.
 
 import { loadMenu, showLoadError } from './data.js';
 import { t, tn, formatPrice, localized, dirOf } from './lib/i18n.js';
 import { filterItems, groupByCategory, isFiltering } from './lib/search.js';
-import { startingPrice, hasOptions } from './lib/cart.js';
+import {
+  emptyCart, addToCart, setQuantity, removeLine, priceCart, sanitizeCart, parseTable,
+  startingPrice, hasOptions, unitPrice, clampQty, itemCount, lineKey, MAX_QTY,
+} from './lib/cart.js';
+import { buildOrderMessage, whatsappUrl } from './lib/whatsapp.js';
 
 const ICONS = 'assets/img/icons.svg';
 const FOOD = 'assets/img/food.svg';
-const STORE = { theme: 'dera-theme' };
+const STORE = { theme: 'dera-theme', cart: 'dera-cart', details: 'dera-order-details' };
 
 const root = document.documentElement;
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -24,6 +29,22 @@ const el = {
   searchClear: $('#search-clear'),
   chips: $$('.chip[data-filter]'),
   themeToggle: $('#theme-toggle'),
+  tableBadge: $('#table-badge'),
+  itemDialog: $('#item-dialog'),
+  itemForm: $('#item-form'),
+  itemQty: $('#item-qty'),
+  itemSubmit: $('#item-submit'),
+  optionsBox: $('#item-options'),
+  optionList: $('#item-option-list'),
+  cartDialog: $('#cart-dialog'),
+  cartLines: $('#cart-lines'),
+  orderBar: $('#order-bar'),
+  sendOrder: $('#send-order'),
+  preview: $('#message-preview'),
+  table: $('#order-table'),
+  name: $('#order-name'),
+  notes: $('#order-notes'),
+  toast: $('#toast'),
 };
 
 const state = {
@@ -31,6 +52,9 @@ const state = {
   lang: 'en',
   filters: { query: '', veg: false, spicy: false, popular: false },
   activeCategory: null,
+  cart: emptyCart(),
+  details: { table: '', name: '', notes: '' },
+  item: null,
 };
 
 // --- small helpers -------------------------------------------------------
@@ -99,7 +123,7 @@ function translatePage() {
 
 // --- dish cards ----------------------------------------------------------
 
-function tagsHtml(item) {
+function tagItems(item) {
   const { lang } = state;
   const tags = [];
   if (item.veg) tags.push(`<li class="tag tag-veg">${icon('leaf')}${escapeHtml(t(lang, 'tagVeg'))}</li>`);
@@ -108,7 +132,12 @@ function tagsHtml(item) {
     tags.push(`<li class="tag tag-spicy" title="${escapeHtml(t(lang, 'spiceLevel', { level: item.spicy }))}">${icon('chili').repeat(item.spicy)}<span aria-hidden="true">${escapeHtml(label)}</span><span class="visually-hidden">${escapeHtml(t(lang, 'spiceLevel', { level: item.spicy }))}</span></li>`);
   }
   if (item.popular) tags.push(`<li class="tag tag-popular">${icon('star')}${escapeHtml(t(lang, 'tagPopular'))}</li>`);
-  return tags.length ? `<ul class="tags">${tags.join('')}</ul>` : '';
+  return tags.join('');
+}
+
+function tagsHtml(item) {
+  const tags = tagItems(item);
+  return tags ? `<ul class="tags">${tags}</ul>` : '';
 }
 
 function priceLabel(item) {
@@ -245,6 +274,280 @@ if ('ResizeObserver' in window) {
   new ResizeObserver(() => root.style.setProperty('--tools-height', `${el.tools.offsetHeight}px`)).observe(el.tools);
 }
 
+// --- toast ---------------------------------------------------------------
+
+let toastTimer = 0;
+function toast(message) {
+  clearTimeout(toastTimer);
+  el.toast.textContent = message;
+  el.toast.classList.add('is-visible');
+  toastTimer = setTimeout(() => {
+    el.toast.classList.remove('is-visible');
+    toastTimer = setTimeout(() => { el.toast.textContent = ''; }, 250);
+  }, 2600);
+}
+
+// --- dialogs (shared) ----------------------------------------------------
+
+let returnFocus = null;
+
+function openDialog(dialog, trigger) {
+  returnFocus = trigger || document.activeElement;
+  dialog.showModal();
+}
+
+for (const dialog of [el.itemDialog, el.cartDialog]) {
+  // A click on the dimmed backdrop lands on the <dialog> itself.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (returnFocus?.isConnected) returnFocus.focus();
+    returnFocus = null;
+  });
+  for (const button of $$('[data-close]', dialog)) button.addEventListener('click', () => dialog.close());
+}
+
+// --- dish dialog ---------------------------------------------------------
+
+const findItem = (id) => state.menu.items.find((item) => item.id === id);
+const selectedOption = () => $('input[name="option"]:checked', el.optionList)?.value || null;
+
+function fillItemDialog() {
+  const { item, lang } = state;
+  const other = otherLang();
+  const checked = selectedOption();
+  $('#item-title').textContent = localized(item, 'name', lang);
+  const alt = $('#item-alt');
+  alt.textContent = localized(item, 'name', other);
+  alt.lang = other;
+  alt.dir = dirOf(other);
+  $('#item-desc').textContent = localized(item, 'description', lang);
+  $('#item-tags').innerHTML = tagItems(item);
+  const artBox = $('#item-art');
+  artBox.className = `item-art dialog-art cat-${item.category}`;
+  artBox.innerHTML = art(item);
+  el.optionsBox.hidden = !hasOptions(item);
+  el.optionList.innerHTML = hasOptions(item)
+    ? item.options.map((option, index) => {
+      const isChecked = checked ? option.id === checked : index === 0;
+      return `<label class="option"><input type="radio" name="option" value="${escapeHtml(option.id)}"${isChecked ? ' checked' : ''}><span class="option-name">${escapeHtml(localized(option, 'name', lang))}</span><span class="price">${escapeHtml(formatPrice(option.price, lang))}</span></label>`;
+    }).join('')
+    : '';
+  updateItemTotal();
+}
+
+function updateItemTotal() {
+  const qty = Math.max(1, clampQty(el.itemQty.value));
+  const price = unitPrice(state.item, selectedOption()) * qty;
+  el.itemSubmit.textContent = t(state.lang, 'addToOrder', { qty, price: formatPrice(price, state.lang) });
+  $('[data-step="-1"]', el.itemForm).disabled = qty <= 1;
+  $('[data-step="1"]', el.itemForm).disabled = qty >= MAX_QTY;
+}
+
+function openItem(id, trigger) {
+  state.item = findItem(id);
+  if (!state.item) return;
+  el.itemQty.value = '1';
+  el.optionList.innerHTML = '';
+  fillItemDialog();
+  openDialog(el.itemDialog, trigger);
+}
+
+el.sections.addEventListener('click', (event) => {
+  const button = event.target.closest('.item-open');
+  if (button) openItem(button.dataset.id, button);
+});
+
+el.optionList.addEventListener('change', updateItemTotal);
+el.itemQty.addEventListener('input', updateItemTotal);
+el.itemQty.addEventListener('change', () => {
+  el.itemQty.value = String(Math.max(1, clampQty(el.itemQty.value)));
+  updateItemTotal();
+});
+
+for (const button of $$('[data-step]', el.itemForm)) {
+  button.addEventListener('click', () => {
+    const next = Math.max(1, clampQty(Number(el.itemQty.value) + Number(button.dataset.step)));
+    el.itemQty.value = String(next);
+    updateItemTotal();
+    if (button.disabled) el.itemQty.focus();
+  });
+}
+
+el.itemForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const { item } = state;
+  const qty = Math.max(1, clampQty(el.itemQty.value));
+  state.cart = addToCart(state.cart, { id: item.id, option: hasOptions(item) ? selectedOption() : null, qty });
+  saveCart();
+  renderCart();
+  el.itemDialog.close();
+  toast(t(state.lang, 'added', { name: localized(item, 'name', state.lang) }));
+});
+
+// --- order (cart) --------------------------------------------------------
+
+function saveCart() {
+  storageSet(STORE.cart, state.cart.lines.length ? JSON.stringify(state.cart) : null);
+}
+
+function saveDetails() {
+  storageSet(STORE.details, JSON.stringify(state.details), 'sessionStorage');
+}
+
+function restoreOrder() {
+  try {
+    state.cart = sanitizeCart(JSON.parse(storageGet(STORE.cart) || 'null'), state.menu);
+  } catch {
+    state.cart = emptyCart();
+  }
+  try {
+    const saved = JSON.parse(storageGet(STORE.details, 'sessionStorage') || 'null');
+    if (saved) state.details = { table: String(saved.table || ''), name: String(saved.name || ''), notes: String(saved.notes || '') };
+  } catch {
+    // Ignore broken saved details.
+  }
+  // A table QR code links to the menu with ?table=7. The URL wins over saved details.
+  const fromUrl = parseTable(new URLSearchParams(location.search).get('table'), state.menu.restaurant.tables);
+  if (fromUrl) state.details.table = fromUrl;
+  el.table.value = state.details.table;
+  el.name.value = state.details.name;
+  el.notes.value = state.details.notes;
+}
+
+function cartLineHtml(line) {
+  const { lang } = state;
+  const name = localized(line.item, 'name', lang);
+  const option = line.optionData ? `${localized(line.optionData, 'name', lang)}, ` : '';
+  const key = escapeHtml(line.key);
+  return `<li class="cart-line">
+    <div>
+      <p class="cart-line-name">${escapeHtml(name)}</p>
+      <p class="cart-line-option">${escapeHtml(option + formatPrice(line.unitPrice, lang))}</p>
+    </div>
+    <p class="cart-line-total">${escapeHtml(formatPrice(line.total, lang))}</p>
+    <div class="cart-line-actions">
+      <div class="stepper" role="group" aria-label="${escapeHtml(t(lang, 'quantityOf', { name }))}">
+        <button type="button" data-key="${key}" data-delta="-1" aria-label="${escapeHtml(t(lang, 'decrease'))}">${icon('minus')}</button>
+        <span class="qty-value">${line.qty}</span>
+        <button type="button" data-key="${key}" data-delta="1" aria-label="${escapeHtml(t(lang, 'increase'))}"${line.qty >= MAX_QTY ? ' disabled' : ''}>${icon('plus')}</button>
+      </div>
+      <button type="button" class="remove-line" data-remove="${key}">${icon('trash')}<span class="visually-hidden">${escapeHtml(t(lang, 'remove', { name }))}</span></button>
+    </div>
+  </li>`;
+}
+
+function orderMessage(priced) {
+  const table = parseTable(state.details.table, state.menu.restaurant.tables);
+  return buildOrderMessage(priced, { restaurant: state.menu.restaurant, lang: state.lang, table, name: state.details.name, notes: state.details.notes });
+}
+
+function updateMessage(priced = currentPrice()) {
+  const empty = priced.lines.length === 0;
+  const message = orderMessage(priced);
+  el.preview.textContent = empty ? '' : message;
+  if (empty) {
+    el.sendOrder.removeAttribute('href');
+    el.sendOrder.setAttribute('aria-disabled', 'true');
+  } else {
+    el.sendOrder.href = whatsappUrl(state.menu.restaurant.whatsapp, message);
+    el.sendOrder.removeAttribute('aria-disabled');
+  }
+}
+
+const currentPrice = () => priceCart(state.cart, state.menu, { taxPercent: state.menu.restaurant.taxPercent });
+
+function renderCart() {
+  const { lang } = state;
+  const priced = currentPrice();
+  const count = itemCount(state.cart);
+  const empty = priced.lines.length === 0;
+
+  el.orderBar.hidden = empty;
+  document.body.classList.toggle('has-order', !empty);
+  $('#order-bar-items').textContent = `(${tn(lang, 'items', priced.count)})`;
+  $('#order-bar-total').textContent = formatPrice(priced.total, lang);
+
+  el.cartLines.innerHTML = priced.lines.map(cartLineHtml).join('');
+  $('#cart-empty').hidden = !empty;
+  $('#cart-totals').hidden = empty;
+  $('#order-form').hidden = empty;
+  $('#clear-order').hidden = empty;
+  $('#subtotal-row').hidden = priced.tax === 0;
+  $('#tax-row').hidden = priced.tax === 0;
+  $('#cart-subtotal').textContent = formatPrice(priced.subtotal, lang);
+  $('#tax-label').textContent = t(lang, 'tax', { rate: priced.taxPercent });
+  $('#cart-tax').textContent = formatPrice(priced.tax, lang);
+  $('#cart-total').textContent = formatPrice(priced.total, lang);
+  updateMessage(priced);
+
+  // Small count badges on the dish cards.
+  const perItem = new Map();
+  for (const line of state.cart.lines) perItem.set(line.id, (perItem.get(line.id) || 0) + line.qty);
+  for (const badge of $$('[data-in-cart]', el.sections)) {
+    const qty = perItem.get(badge.dataset.inCart) || 0;
+    badge.hidden = qty === 0;
+    badge.innerHTML = qty ? `<span class="visually-hidden">${escapeHtml(t(lang, 'inOrder'))} </span>${qty}` : '';
+  }
+  return count;
+}
+
+document.addEventListener('menu:rendered', () => {
+  if (state.menu) renderCart();
+});
+
+$('#open-cart').addEventListener('click', (event) => {
+  renderCart();
+  openDialog(el.cartDialog, event.currentTarget);
+});
+
+el.cartLines.addEventListener('click', (event) => {
+  const step = event.target.closest('[data-delta]');
+  const remove = event.target.closest('[data-remove]');
+  if (!step && !remove) return;
+  if (step) {
+    const line = state.cart.lines.find((l) => lineKey(l.id, l.option) === step.dataset.key);
+    state.cart = setQuantity(state.cart, step.dataset.key, (line?.qty || 0) + Number(step.dataset.delta));
+  } else {
+    state.cart = removeLine(state.cart, remove.dataset.remove);
+  }
+  saveCart();
+  renderCart();
+  // Re-rendering replaced the buttons, so put focus back where the guest was.
+  const again = step && $(`[data-key="${CSS.escape(step.dataset.key)}"][data-delta="${step.dataset.delta}"]`, el.cartLines);
+  if (again && !again.disabled) again.focus();
+  else ($('[data-remove]', el.cartLines) || $('[data-close]', el.cartDialog)).focus();
+});
+
+$('#clear-order').addEventListener('click', () => {
+  state.cart = emptyCart();
+  saveCart();
+  renderCart();
+  $('[data-close]', el.cartDialog).focus();
+  toast(t(state.lang, 'orderCleared'));
+});
+
+for (const [field, input] of [['table', el.table], ['name', el.name], ['notes', el.notes]]) {
+  input.addEventListener('input', () => {
+    state.details[field] = input.value;
+    saveDetails();
+    if (field === 'table') updateTableBadge();
+    updateMessage();
+  });
+}
+
+el.table.addEventListener('change', () => {
+  const table = parseTable(el.table.value, state.menu.restaurant.tables);
+  el.table.toggleAttribute('aria-invalid', el.table.value.trim() !== '' && !table);
+});
+
+function updateTableBadge() {
+  const table = parseTable(state.details.table, state.menu.restaurant.tables);
+  el.tableBadge.hidden = !table;
+  el.tableBadge.textContent = table ? t(state.lang, 'tableBadge', { table }) : '';
+}
+
 // --- start ---------------------------------------------------------------
 
 export async function start() {
@@ -255,8 +558,11 @@ export async function start() {
     showLoadError(error, el.sections);
     return null;
   }
+  restoreOrder();
+  updateTableBadge();
   translatePage();
   renderMenu();
+  renderCart();
   return state;
 }
 

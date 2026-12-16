@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Dera Karahi &amp; Grill</title>
+  <rect width="64" height="64" rx="16" fill="#a8321c"/>
+  <path d="M24 20q-3-4 0-8M32 20q-3-4 0-8M40 20q-3-4 0-8" fill="none" stroke="#ffd58a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 28h44q-2 22-22 22T10 28z" fill="#f2b33d"/>
+  <circle cx="8" cy="29" r="3.5" fill="none" stroke="#f2b33d" stroke-width="3"/>
+  <circle cx="56" cy="29" r="3.5" fill="none" stroke="#f2b33d" stroke-width="3"/>
+  <path d="M18 34h28" stroke="#a8321c" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+</svg>

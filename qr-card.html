@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable Table QR Code Cards for the Restaurant Menu</title>
+  <meta name="description" content="Print table tent cards with the menu QR code, table number and bilingual English and Urdu text. Four A6 cards fit on one A4 page.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#a8321c">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/qr-card.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/qr-card.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="./">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name" data-field="name">Dera Karahi &amp; Grill</span>
+      </a>
+      <div class="header-actions">
+        <a class="pill-button back-link" href="./">Back to the menu</a>
+        <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true" focusable="false" hidden><use href="assets/img/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="card-intro">
+      <h1>Table QR cards</h1>
+      <p>Print a card for each table. Guests scan the code to open the menu on their phone and send their order on WhatsApp. Four cards fit on one A4 sheet: cut along the dashed lines and use a stand or fold them in half.</p>
+    </div>
+
+    <form class="card-controls" id="card-controls">
+      <div class="field">
+        <label for="table-from">First table</label>
+        <input type="number" id="table-from" name="from" min="1" max="999" value="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="table-to">Last table</label>
+        <input type="number" id="table-to" name="to" min="1" max="999" value="4" inputmode="numeric">
+      </div>
+      <button type="submit" class="button button-ghost">Show cards</button>
+      <button type="button" class="button button-primary" id="print-cards">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-printer"></use></svg>
+        Print
+      </button>
+      <p class="hint" id="card-count" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="cards" id="cards">
+      <article class="table-card" aria-label="Card for table 1">
+        <div class="card-brand">
+          <img src="assets/img/logo.svg" alt="" width="44" height="44">
+          <div>
+            <p class="card-name" data-field="name">Dera Karahi &amp; Grill</p>
+            <p class="card-name-ur" lang="ur" dir="rtl" data-field="nameUr">ڈیرہ کڑاہی اینڈ گرل</p>
+          </div>
+        </div>
+        <p class="card-table"><span>Table</span> <strong>1</strong> <span lang="ur" dir="rtl">ٹیبل</span></p>
+        <img class="card-qr" src="assets/img/menu-qr.svg" alt="QR code that opens the menu" width="328" height="328">
+        <p class="card-scan">Scan to see the menu</p>
+        <p class="card-scan-ur" lang="ur" dir="rtl">مینو دیکھنے کے لیے اسکین کریں</p>
+        <p class="card-order">Order from your phone on WhatsApp</p>
+        <p class="card-url">asimcreative.github.io/restaurant-menu-qr-template</p>
+      </article>
+    </div>
+
+    <section class="card-help" aria-labelledby="help-heading">
+      <h2 id="help-heading">Use your own link</h2>
+      <p>The code on these cards is a static image, <code>assets/img/menu-qr.svg</code>, that opens the demo menu. When you publish your own menu, replace that file with a QR code for your address. For a code per table, make codes for links like <code>your-menu-address/?table=7</code>: the menu then fills in the table number and shows it in the order message.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a></p>
+      <ul class="footer-links">
+        <li><a href="./">Menu</a></li>
+        <li><a href="https://github.com/asimcreative/restaurant-menu-qr-template"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-code"></use></svg><span>Source on GitHub</span></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

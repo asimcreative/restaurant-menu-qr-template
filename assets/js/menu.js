@@ -3,6 +3,7 @@
 // sends the order on WhatsApp, the English / Urdu switch and the theme switch.
 
 import { loadMenu, showLoadError } from './data.js';
+import { initThemeToggle } from './theme.js';
 import { t, tn, formatPrice, localized, dirOf, normalizeLang } from './lib/i18n.js';
 import { filterItems, groupByCategory, isFiltering } from './lib/search.js';
 import {
@@ -13,7 +14,7 @@ import { buildOrderMessage, whatsappUrl } from './lib/whatsapp.js';
 
 const ICONS = 'assets/img/icons.svg';
 const FOOD = 'assets/img/food.svg';
-const STORE = { theme: 'dera-theme', lang: 'dera-lang', cart: 'dera-cart', details: 'dera-order-details' };
+const STORE = { lang: 'dera-lang', cart: 'dera-cart', details: 'dera-order-details' };
 
 const root = document.documentElement;
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -92,19 +93,7 @@ const otherLang = () => (state.lang === 'ur' ? 'en' : 'ur');
 
 // --- theme ---------------------------------------------------------------
 
-function updateThemeButton() {
-  const dark = root.dataset.theme === 'dark';
-  el.themeToggle.setAttribute('aria-label', t(state.lang, dark ? 'themeLight' : 'themeDark'));
-  $('.icon-moon', el.themeToggle).toggleAttribute('hidden', dark);
-  $('.icon-sun', el.themeToggle).toggleAttribute('hidden', !dark);
-}
-
-el.themeToggle.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  storageSet(STORE.theme, next);
-  updateThemeButton();
-});
+const updateThemeButton = initThemeToggle(el.themeToggle, (dark) => t(state.lang, dark ? 'themeLight' : 'themeDark'));
 
 // --- static text and restaurant details ----------------------------------
 

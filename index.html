@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-i18n-page>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QR Code Restaurant Menu Template with WhatsApp Ordering</title>
+  <meta name="description" content="Free QR code digital menu template for restaurants in HTML, CSS and JavaScript. Category tabs, search, veg and spicy filters, cart, order on WhatsApp, English and Urdu, PKR prices.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://asimcreative.github.io/restaurant-menu-qr-template/">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="theme-color" content="#a8321c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dera Karahi &amp; Grill menu">
+  <meta property="og:title" content="QR Code Restaurant Menu Template with WhatsApp Ordering">
+  <meta property="og:description" content="Mobile-first digital menu for restaurants: scan the table QR code, browse, add dishes and send the order on WhatsApp. English and Urdu, PKR prices, no frameworks.">
+  <meta property="og:url" content="https://asimcreative.github.io/restaurant-menu-qr-template/">
+  <meta property="og:image" content="https://asimcreative.github.io/restaurant-menu-qr-template/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Digital restaurant menu on a phone with category tabs, dish cards and a WhatsApp order button">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/menu.css">
+  <script src="assets/js/theme-init.js"></script>
+  <script type="module" src="assets/js/menu.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu" data-i18n="skip">Skip to menu</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="./">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name" data-field="name">Dera Karahi &amp; Grill</span>
+      </a>
+      <div class="header-actions">
+        <span class="table-badge" id="table-badge" hidden></span>
+        <button type="button" class="pill-button" id="lang-toggle" lang="ur" data-i18n="switchLang" data-i18n-label="switchLangLabel" aria-label="Show the menu in Urdu">اردو</button>
+        <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true" focusable="false" hidden><use href="assets/img/icons.svg#i-sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="menu" tabindex="-1">
+    <section class="container hero" aria-labelledby="restaurant-name">
+      <h1 id="restaurant-name" data-field="name">Dera Karahi &amp; Grill</h1>
+      <p class="tagline" data-field="tagline">Charcoal BBQ, desi karahi and fresh tandoori naan</p>
+      <ul class="hero-meta">
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-clock"></use></svg><span data-field="hours">Daily, 12 pm to 1 am</span></li>
+        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-pin"></use></svg><span data-field="address">Shop 12, Food Street, Karachi</span></li>
+      </ul>
+    </section>
+
+    <div class="menu-tools" id="menu-tools">
+      <div class="container">
+        <div class="search" role="search">
+          <label class="visually-hidden" for="search" data-i18n="searchLabel">Search the menu</label>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-search"></use></svg>
+          <input type="search" id="search" name="q" autocomplete="off" enterkeyhint="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search dishes, e.g. karahi">
+          <button type="button" class="icon-button search-clear" id="search-clear" data-i18n-label="clearSearch" aria-label="Clear search" hidden>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg>
+          </button>
+        </div>
+        <div class="filters" role="group" aria-label="Filters" data-i18n-label="filters">
+          <button type="button" class="chip" data-filter="veg" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-leaf"></use></svg><span data-i18n="filterVeg">Vegetarian</span></button>
+          <button type="button" class="chip" data-filter="spicy" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chili"></use></svg><span data-i18n="filterSpicy">Spicy</span></button>
+          <button type="button" class="chip" data-filter="popular" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-star"></use></svg><span data-i18n="filterPopular">Popular</span></button>
+        </div>
+        <nav class="category-nav" aria-label="Menu categories" data-i18n-label="categories">
+          <ul class="category-tabs" id="category-tabs"></ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="results-status" id="results-status" role="status" aria-live="polite"></p>
+      <div id="menu-sections">
+        <p class="loading" data-i18n="loading">Loading the menu…</p>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p data-i18n="noResults">No dishes match your search.</p>
+        <button type="button" class="button button-ghost" id="reset-filters" data-i18n="resetFilters">Show all dishes</button>
+      </div>
+
+      <section class="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading" data-i18n="infoHeading">Visit us</h2>
+        <dl>
+          <div>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-clock"></use></svg>
+            <dt data-i18n="hours">Hours</dt>
+            <dd data-field="hours">Daily, 12 pm to 1 am</dd>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-pin"></use></svg>
+            <dt data-i18n="address">Address</dt>
+            <dd data-field="address">Shop 12, Food Street, Karachi</dd>
+          </div>
+          <div>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-phone"></use></svg>
+            <dt data-i18n="call">Call</dt>
+            <dd><a id="phone-link" href="tel:+923000000000" dir="ltr">0300&nbsp;0000000</a></dd>
+          </div>
+        </dl>
+        <p class="prices-note" data-i18n="pricesNote">Prices are in Pakistani rupees and include tax.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="order-bar" id="order-bar" hidden>
+    <button type="button" class="button button-primary" id="open-cart" aria-haspopup="dialog">
+      <span class="order-bar-count">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-bag"></use></svg>
+        <span data-i18n="viewOrder">View order</span>
+        <span id="order-bar-items"></span>
+      </span>
+      <span id="order-bar-total"></span>
+    </button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a></p>
+      <ul class="footer-links">
+        <li><a href="qr-card.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-qr"></use></svg><span data-i18n="printCards">Print table QR cards</span></a></li>
+        <li><a href="https://github.com/asimcreative/restaurant-menu-qr-template"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-code"></use></svg><span data-i18n="source">Source on GitHub</span></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="item-dialog" aria-labelledby="item-title">
+    <form class="sheet-form" id="item-form">
+      <div class="sheet-head">
+        <h2 id="item-title">Dish</h2>
+        <button type="button" class="icon-button" data-close data-i18n-label="close" aria-label="Close">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="item-art dialog-art" id="item-art" aria-hidden="true"></div>
+        <p class="item-alt" id="item-alt"></p>
+        <p class="dialog-desc" id="item-desc"></p>
+        <ul class="tags" id="item-tags"></ul>
+        <fieldset class="options" id="item-options">
+          <legend data-i18n="chooseOption">Choose an option</legend>
+          <div class="option-list" id="item-option-list"></div>
+        </fieldset>
+        <div class="qty-row">
+          <label for="item-qty" data-i18n="quantity">Quantity</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" data-i18n-label="decrease" aria-label="Decrease quantity"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-minus"></use></svg></button>
+            <input type="number" id="item-qty" name="qty" inputmode="numeric" min="1" max="20" value="1">
+            <button type="button" data-step="1" data-i18n-label="increase" aria-label="Increase quantity"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-plus"></use></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="submit" class="button button-primary button-block" id="item-submit">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="sheet-form">
+      <div class="sheet-head">
+        <h2 id="cart-title" data-i18n="yourOrder">Your order</h2>
+        <button type="button" class="icon-button" data-close data-i18n-label="close" aria-label="Close">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <p class="cart-empty" id="cart-empty" data-i18n="emptyCart">Your order is empty. Add dishes from the menu.</p>
+        <ul class="cart-lines" id="cart-lines"></ul>
+        <dl class="totals" id="cart-totals">
+          <div id="subtotal-row" hidden><dt data-i18n="subtotal">Subtotal</dt><dd id="cart-subtotal"></dd></div>
+          <div id="tax-row" hidden><dt id="tax-label">Tax</dt><dd id="cart-tax"></dd></div>
+          <div class="grand"><dt data-i18n="total">Total</dt><dd id="cart-total"></dd></div>
+        </dl>
+        <div class="order-form" id="order-form">
+          <div class="field">
+            <label for="order-table" data-i18n="tableLabel">Table number</label>
+            <input type="text" id="order-table" name="table" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]*" aria-describedby="order-table-hint">
+            <p class="hint" id="order-table-hint" data-i18n="tableHint">Leave empty for takeaway.</p>
+          </div>
+          <div class="field">
+            <label for="order-name" data-i18n="nameLabel">Your name (optional)</label>
+            <input type="text" id="order-name" name="name" autocomplete="given-name" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="order-notes" data-i18n="notesLabel">Notes for the kitchen (optional)</label>
+            <textarea id="order-notes" name="notes" rows="2" maxlength="300" data-i18n-placeholder="notesPlaceholder" placeholder="e.g. less spicy, no onion"></textarea>
+          </div>
+          <details class="preview">
+            <summary data-i18n="previewMessage">Preview the message</summary>
+            <pre id="message-preview"></pre>
+          </details>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <p class="order-note" data-i18n="orderNote">Your order opens in WhatsApp as a message. Send it and a waiter will confirm.</p>
+        <div class="sheet-actions">
+          <a class="button button-whatsapp" id="send-order" href="https://wa.me/923000000000" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#i-chat"></use></svg>
+            <span data-i18n="sendWhatsApp">Send order on WhatsApp</span>
+          </a>
+          <button type="button" class="button button-ghost" id="clear-order" data-i18n="clearOrder">Clear order</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "restaurant-menu-qr-template",
+  "version": "1.0.0",
+  "description": "A free QR code digital menu template for restaurants in plain HTML, CSS and JavaScript: category tabs, search, veg and spicy filters, item details, cart, order on WhatsApp, English and Urdu (RTL), PKR prices and a printable table QR card. No frameworks, no CDN.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "validate": "html-validate \"*.html\"",
+    "test": "npm run validate && node --test"
+  },
+  "keywords": [
+    "restaurant-menu",
+    "qr-code-menu",
+    "digital-menu",
+    "whatsapp-order",
+    "urdu",
+    "rtl",
+    "pakistan",
+    "html-css-javascript"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/restaurant-menu-qr-template/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/restaurant-menu-qr-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/restaurant-menu-qr-template/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  }
+}

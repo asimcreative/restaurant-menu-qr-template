@@ -1,6 +1,6 @@
 {
   "name": "restaurant-menu-qr-template",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A free QR code digital menu template for restaurants in plain HTML, CSS and JavaScript: category tabs, search, veg and spicy filters, item details, cart, order on WhatsApp, English and Urdu (RTL), PKR prices and a printable table QR card. No frameworks, no CDN.",
   "private": true,
   "type": "module",

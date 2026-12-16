@@ -253,3 +253,17 @@ test('no tool or vendor names that do not belong in the template', () => {
   const textual = tracked.filter((f) => !['.png', '.jpg', '.ico', '.woff2'].includes(extname(f)) && existsSync(join(root, f)));
   assert.deepEqual(textual.filter((f) => pattern.test(read(f))), []);
 });
+
+test('README and the card page say that every printed card shares one QR code', () => {
+  // The cards print the table number, but the code itself is one static image
+  // with no ?table= in it, so the docs must not promise a code per table.
+  const readme = read('README.md');
+  const cardLine = readme.split('\n').find((line) => line.startsWith('- **Printable table QR cards**'));
+  assert.ok(cardLine, 'README feature line for the QR cards is missing');
+  assert.match(cardLine, /same\*\* QR code/);
+  const tableLine = readme.split('\n').find((line) => line.startsWith('- **Table numbers from the'));
+  assert.match(tableLine, /bundled cards do not/);
+  assert.match(read('qr-card.html'), /Every card uses the same code/);
+  const cardImages = [...read('qr-card.html').matchAll(/class="card-qr" src="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(cardImages)], ['assets/img/menu-qr.svg']);
+});

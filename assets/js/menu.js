@@ -1,9 +1,9 @@
 // Menu page: renders dishes from data/menu.json, search, filter chips,
 // category tabs with scroll-spy, the dish dialog, the order (cart) sheet that
-// sends the order on WhatsApp, and the theme switch.
+// sends the order on WhatsApp, the English / Urdu switch and the theme switch.
 
 import { loadMenu, showLoadError } from './data.js';
-import { t, tn, formatPrice, localized, dirOf } from './lib/i18n.js';
+import { t, tn, formatPrice, localized, dirOf, normalizeLang } from './lib/i18n.js';
 import { filterItems, groupByCategory, isFiltering } from './lib/search.js';
 import {
   emptyCart, addToCart, setQuantity, removeLine, priceCart, sanitizeCart, parseTable,
@@ -13,7 +13,7 @@ import { buildOrderMessage, whatsappUrl } from './lib/whatsapp.js';
 
 const ICONS = 'assets/img/icons.svg';
 const FOOD = 'assets/img/food.svg';
-const STORE = { theme: 'dera-theme', cart: 'dera-cart', details: 'dera-order-details' };
+const STORE = { theme: 'dera-theme', lang: 'dera-lang', cart: 'dera-cart', details: 'dera-order-details' };
 
 const root = document.documentElement;
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -29,6 +29,7 @@ const el = {
   searchClear: $('#search-clear'),
   chips: $$('.chip[data-filter]'),
   themeToggle: $('#theme-toggle'),
+  langToggle: $('#lang-toggle'),
   tableBadge: $('#table-badge'),
   itemDialog: $('#item-dialog'),
   itemForm: $('#item-form'),
@@ -114,6 +115,9 @@ function translatePage() {
   for (const node of $$('[data-i18n]')) node.textContent = t(lang, node.dataset.i18n);
   for (const node of $$('[data-i18n-placeholder]')) node.placeholder = t(lang, node.dataset.i18nPlaceholder);
   for (const node of $$('[data-i18n-label]')) node.setAttribute('aria-label', t(lang, node.dataset.i18nLabel));
+  // The switch is written in the language it switches to.
+  el.langToggle.lang = otherLang();
+  el.langToggle.dir = dirOf(otherLang());
   if (menu) {
     for (const node of $$('[data-field]')) node.textContent = localized(menu.restaurant, node.dataset.field, lang);
   }
@@ -548,6 +552,30 @@ function updateTableBadge() {
   el.tableBadge.textContent = table ? t(state.lang, 'tableBadge', { table }) : '';
 }
 
+// --- English / Urdu ------------------------------------------------------
+
+// ?lang=ur in the URL (for example on an Urdu table card) wins over the saved choice.
+function initialLang() {
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  return normalizeLang(fromUrl || storageGet(STORE.lang) || 'en');
+}
+
+function setLang(lang) {
+  state.lang = normalizeLang(lang);
+  storageSet(STORE.lang, state.lang);
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', state.lang);
+    history.replaceState(history.state, '', url);
+  }
+  translatePage();
+  renderMenu();
+  updateTableBadge();
+  if (el.itemDialog.open && state.item) fillItemDialog();
+}
+
+el.langToggle.addEventListener('click', () => setLang(otherLang()));
+
 // --- start ---------------------------------------------------------------
 
 export async function start() {
@@ -558,6 +586,7 @@ export async function start() {
     showLoadError(error, el.sections);
     return null;
   }
+  state.lang = initialLang();
   restoreOrder();
   updateTableBadge();
   translatePage();

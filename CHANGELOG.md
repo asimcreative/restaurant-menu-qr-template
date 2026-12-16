@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- README feature list: the "Printable table QR cards" and "Table numbers" lines suggested that each printed card carries its own table's QR code. Every card uses the same static code, which opens the menu without a table number; the table number is only printed. Both lines now say so and point to the steps for making one code per table. The card page's help text says the same, and a test keeps the docs in line.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

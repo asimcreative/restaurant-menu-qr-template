@@ -1,0 +1,756 @@
+{
+  "restaurant": {
+    "name": "Dera Karahi & Grill",
+    "nameUr": "ڈیرہ کڑاہی اینڈ گرل",
+    "tagline": "Charcoal BBQ, desi karahi and fresh tandoori naan",
+    "taglineUr": "کوئلوں کا باربی کیو، دیسی کڑاہی اور تازہ تندوری نان",
+    "address": "Shop 12, Food Street, Karachi",
+    "addressUr": "دکان 12، فوڈ اسٹریٹ، کراچی",
+    "hours": "Daily, 12 pm to 1 am",
+    "hoursUr": "روزانہ، دوپہر 12 بجے سے رات 1 بجے تک",
+    "whatsapp": "923000000000",
+    "phone": "0300 0000000",
+    "currency": "PKR",
+    "taxPercent": 0,
+    "tables": 24,
+    "menuUrl": "https://asimcreative.github.io/restaurant-menu-qr-template/"
+  },
+  "categories": [
+    {
+      "id": "starters",
+      "name": "Starters",
+      "nameUr": "اسٹارٹرز"
+    },
+    {
+      "id": "bbq",
+      "name": "BBQ",
+      "nameUr": "باربی کیو"
+    },
+    {
+      "id": "karahi",
+      "name": "Karahi & Handi",
+      "nameUr": "کڑاہی اور ہانڈی"
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "nameUr": "چاول"
+    },
+    {
+      "id": "breads",
+      "name": "Breads",
+      "nameUr": "روٹی اور نان"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "nameUr": "میٹھا"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "nameUr": "مشروبات"
+    }
+  ],
+  "items": [
+    {
+      "id": "samosa-platter",
+      "category": "starters",
+      "name": "Samosa Platter",
+      "nameUr": "سموسہ پلیٹر",
+      "description": "Four crisp aloo samosas with mint and tamarind chutney.",
+      "descriptionUr": "پودینے اور املی کی چٹنی کے ساتھ چار خستہ آلو سموسے۔",
+      "price": 380,
+      "veg": true,
+      "spicy": 1,
+      "popular": false,
+      "keywords": [
+        "aloo",
+        "potato",
+        "snack"
+      ],
+      "art": "plate"
+    },
+    {
+      "id": "chicken-corn-soup",
+      "category": "starters",
+      "name": "Chicken Corn Soup",
+      "nameUr": "چکن کارن سوپ",
+      "description": "Thick Chinese style soup with sweet corn, chicken and egg ribbons.",
+      "descriptionUr": "سویٹ کارن، چکن اور انڈے کے ساتھ گاڑھا چائنیز طرز کا سوپ۔",
+      "options": [
+        {
+          "id": "single",
+          "name": "Single bowl",
+          "nameUr": "سنگل باؤل",
+          "price": 350
+        },
+        {
+          "id": "family",
+          "name": "Family bowl",
+          "nameUr": "فیملی باؤل",
+          "price": 950
+        }
+      ],
+      "veg": false,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "murgh",
+        "soup",
+        "yakhni"
+      ],
+      "art": "bowl"
+    },
+    {
+      "id": "dahi-baray",
+      "category": "starters",
+      "name": "Dahi Baray",
+      "nameUr": "دہی بڑے",
+      "description": "Soft lentil dumplings in spiced yoghurt with tamarind chutney.",
+      "descriptionUr": "مصالحے دار دہی اور املی کی چٹنی میں نرم دال کے بڑے۔",
+      "price": 420,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "dahi bhalle",
+        "yogurt",
+        "yoghurt"
+      ],
+      "art": "bowl"
+    },
+    {
+      "id": "fish-pakora",
+      "category": "starters",
+      "name": "Lahori Fish Pakora",
+      "nameUr": "لاہوری فش پکوڑا",
+      "description": "Ajwain spiced fried fish bites with green chutney.",
+      "descriptionUr": "اجوائن والے مصالحے میں تلی ہوئی مچھلی، ہری چٹنی کے ساتھ۔",
+      "options": [
+        {
+          "id": "quarter",
+          "name": "Quarter kg",
+          "nameUr": "پاؤ",
+          "price": 750
+        },
+        {
+          "id": "half",
+          "name": "Half kg",
+          "nameUr": "آدھا کلو",
+          "price": 1400
+        }
+      ],
+      "veg": false,
+      "spicy": 2,
+      "popular": true,
+      "keywords": [
+        "machli",
+        "fish",
+        "pakoda"
+      ],
+      "art": "plate"
+    },
+    {
+      "id": "chicken-tikka",
+      "category": "bbq",
+      "name": "Chicken Tikka",
+      "nameUr": "چکن تکہ",
+      "description": "Marinated overnight and grilled on charcoal. Served with raita and salad.",
+      "descriptionUr": "رات بھر مصالحہ لگا کر کوئلوں پر بھنا ہوا، رائتے اور سلاد کے ساتھ۔",
+      "options": [
+        {
+          "id": "leg",
+          "name": "Leg piece",
+          "nameUr": "ران",
+          "price": 520
+        },
+        {
+          "id": "chest",
+          "name": "Chest piece",
+          "nameUr": "سینہ",
+          "price": 560
+        }
+      ],
+      "veg": false,
+      "spicy": 2,
+      "popular": true,
+      "keywords": [
+        "murgh",
+        "tikka",
+        "bbq"
+      ],
+      "art": "skewer"
+    },
+    {
+      "id": "seekh-kabab",
+      "category": "bbq",
+      "name": "Beef Seekh Kabab",
+      "nameUr": "بیف سیخ کباب",
+      "description": "Minced beef kababs with green chilli and coriander, four skewers.",
+      "descriptionUr": "ہری مرچ اور دھنیے کے ساتھ قیمے کے کباب، چار سیخیں۔",
+      "price": 780,
+      "veg": false,
+      "spicy": 2,
+      "popular": true,
+      "keywords": [
+        "kebab",
+        "qeema",
+        "keema"
+      ],
+      "art": "skewer"
+    },
+    {
+      "id": "malai-boti",
+      "category": "bbq",
+      "name": "Chicken Malai Boti",
+      "nameUr": "چکن ملائی بوٹی",
+      "description": "Creamy, mild boneless chicken cubes, ten pieces.",
+      "descriptionUr": "کریمی اور ہلکے مصالحے والی بغیر ہڈی چکن بوٹیاں، دس پیس۔",
+      "price": 950,
+      "veg": false,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "murgh",
+        "boti",
+        "cream"
+      ],
+      "art": "skewer"
+    },
+    {
+      "id": "reshmi-kabab",
+      "category": "bbq",
+      "name": "Reshmi Kabab",
+      "nameUr": "ریشمی کباب",
+      "description": "Silky minced chicken kababs with cream and cashew.",
+      "descriptionUr": "کریم اور کاجو کے ساتھ نرم چکن قیمے کے کباب۔",
+      "price": 820,
+      "veg": false,
+      "spicy": 1,
+      "popular": false,
+      "keywords": [
+        "murgh",
+        "kebab"
+      ],
+      "art": "skewer"
+    },
+    {
+      "id": "paneer-tikka",
+      "category": "bbq",
+      "name": "Paneer Tikka",
+      "nameUr": "پنیر تکہ",
+      "description": "Cottage cheese, capsicum and onion grilled in tandoori masala.",
+      "descriptionUr": "تندوری مصالحے میں شملہ مرچ اور پیاز کے ساتھ گرل کیا ہوا پنیر۔",
+      "price": 890,
+      "veg": true,
+      "spicy": 1,
+      "popular": false,
+      "keywords": [
+        "cheese",
+        "vegetarian"
+      ],
+      "art": "skewer"
+    },
+    {
+      "id": "mutton-chops",
+      "category": "bbq",
+      "name": "Mutton Chops",
+      "nameUr": "مٹن چانپ",
+      "description": "Four tender lamb chops in a smoky dry rub.",
+      "descriptionUr": "دھوئیں دار خشک مصالحے میں چار نرم مٹن چانپ۔",
+      "price": 1650,
+      "veg": false,
+      "spicy": 2,
+      "popular": false,
+      "keywords": [
+        "gosht",
+        "lamb",
+        "champ"
+      ],
+      "art": "skewer"
+    },
+    {
+      "id": "chicken-karahi",
+      "category": "karahi",
+      "name": "Chicken Karahi",
+      "nameUr": "چکن کڑاہی",
+      "description": "Cooked the Peshawari way with tomatoes, ginger and green chilli.",
+      "descriptionUr": "پشاوری انداز میں ٹماٹر، ادرک اور ہری مرچ کے ساتھ پکی ہوئی۔",
+      "options": [
+        {
+          "id": "half",
+          "name": "Half (500 g)",
+          "nameUr": "آدھی (500 گرام)",
+          "price": 1450
+        },
+        {
+          "id": "full",
+          "name": "Full (1 kg)",
+          "nameUr": "پوری (1 کلو)",
+          "price": 2700
+        }
+      ],
+      "veg": false,
+      "spicy": 2,
+      "popular": true,
+      "keywords": [
+        "murgh",
+        "kadai",
+        "kadhai"
+      ],
+      "art": "pot"
+    },
+    {
+      "id": "mutton-karahi",
+      "category": "karahi",
+      "name": "Mutton Karahi",
+      "nameUr": "مٹن کڑاہی",
+      "description": "Bone-in mutton in a rich tomato and black pepper gravy.",
+      "descriptionUr": "ٹماٹر اور کالی مرچ کی گاڑھی گریوی میں ہڈی والا مٹن۔",
+      "options": [
+        {
+          "id": "half",
+          "name": "Half (500 g)",
+          "nameUr": "آدھی (500 گرام)",
+          "price": 2600
+        },
+        {
+          "id": "full",
+          "name": "Full (1 kg)",
+          "nameUr": "پوری (1 کلو)",
+          "price": 4950
+        }
+      ],
+      "veg": false,
+      "spicy": 2,
+      "popular": false,
+      "keywords": [
+        "gosht",
+        "lamb",
+        "kadai"
+      ],
+      "art": "pot"
+    },
+    {
+      "id": "white-karahi",
+      "category": "karahi",
+      "name": "Chicken White Karahi",
+      "nameUr": "چکن وائٹ کڑاہی",
+      "description": "Yoghurt, cream and black pepper karahi. Mild and rich.",
+      "descriptionUr": "دہی، کریم اور کالی مرچ والی ہلکی مگر لذیذ کڑاہی۔",
+      "options": [
+        {
+          "id": "half",
+          "name": "Half (500 g)",
+          "nameUr": "آدھی (500 گرام)",
+          "price": 1600
+        },
+        {
+          "id": "full",
+          "name": "Full (1 kg)",
+          "nameUr": "پوری (1 کلو)",
+          "price": 2950
+        }
+      ],
+      "veg": false,
+      "spicy": 1,
+      "popular": false,
+      "keywords": [
+        "murgh",
+        "kadai",
+        "safaid"
+      ],
+      "art": "pot"
+    },
+    {
+      "id": "chicken-handi",
+      "category": "karahi",
+      "name": "Chicken Handi",
+      "nameUr": "چکن ہانڈی",
+      "description": "Boneless chicken in a creamy masala, served in a clay pot.",
+      "descriptionUr": "مٹی کی ہانڈی میں کریمی مصالحے والا بغیر ہڈی چکن۔",
+      "options": [
+        {
+          "id": "half",
+          "name": "Half",
+          "nameUr": "آدھی",
+          "price": 1350
+        },
+        {
+          "id": "full",
+          "name": "Full",
+          "nameUr": "پوری",
+          "price": 2550
+        }
+      ],
+      "veg": false,
+      "spicy": 1,
+      "popular": false,
+      "keywords": [
+        "murgh",
+        "boneless"
+      ],
+      "art": "pot"
+    },
+    {
+      "id": "daal-mash",
+      "category": "karahi",
+      "name": "Daal Mash Fry",
+      "nameUr": "دال ماش فرائی",
+      "description": "White lentils tempered with butter, garlic and cumin.",
+      "descriptionUr": "مکھن، لہسن اور زیرے کے تڑکے والی دال ماش۔",
+      "price": 650,
+      "veg": true,
+      "spicy": 1,
+      "popular": false,
+      "keywords": [
+        "dal",
+        "lentil",
+        "vegetarian"
+      ],
+      "art": "pot"
+    },
+    {
+      "id": "palak-paneer",
+      "category": "karahi",
+      "name": "Palak Paneer",
+      "nameUr": "پالک پنیر",
+      "description": "Spinach cooked slowly with soft paneer cubes.",
+      "descriptionUr": "پنیر کے نرم ٹکڑوں کے ساتھ آہستہ آنچ پر پکی پالک۔",
+      "price": 850,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "spinach",
+        "saag",
+        "vegetarian"
+      ],
+      "art": "pot"
+    },
+    {
+      "id": "chicken-biryani",
+      "category": "rice",
+      "name": "Chicken Biryani",
+      "nameUr": "چکن بریانی",
+      "description": "Karachi style biryani with potato and plum, served with raita.",
+      "descriptionUr": "آلو اور آلو بخارے والی کراچی کی بریانی، رائتے کے ساتھ۔",
+      "options": [
+        {
+          "id": "single",
+          "name": "Single plate",
+          "nameUr": "سنگل پلیٹ",
+          "price": 550
+        },
+        {
+          "id": "family",
+          "name": "Family pack",
+          "nameUr": "فیملی پیک",
+          "price": 1600
+        }
+      ],
+      "veg": false,
+      "spicy": 3,
+      "popular": true,
+      "keywords": [
+        "murgh",
+        "biriyani",
+        "rice"
+      ],
+      "art": "rice"
+    },
+    {
+      "id": "mutton-pulao",
+      "category": "rice",
+      "name": "Mutton Yakhni Pulao",
+      "nameUr": "مٹن یخنی پلاؤ",
+      "description": "Fragrant rice cooked in mutton stock with whole spices.",
+      "descriptionUr": "ثابت مصالحوں اور مٹن کی یخنی میں پکے خوشبودار چاول۔",
+      "options": [
+        {
+          "id": "single",
+          "name": "Single plate",
+          "nameUr": "سنگل پلیٹ",
+          "price": 750
+        },
+        {
+          "id": "family",
+          "name": "Family pack",
+          "nameUr": "فیملی پیک",
+          "price": 2100
+        }
+      ],
+      "veg": false,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "gosht",
+        "pilau",
+        "rice"
+      ],
+      "art": "rice"
+    },
+    {
+      "id": "matar-pulao",
+      "category": "rice",
+      "name": "Matar Pulao",
+      "nameUr": "مٹر پلاؤ",
+      "description": "Basmati rice with green peas and crisp fried onion.",
+      "descriptionUr": "سبز مٹر اور تلی ہوئی پیاز کے ساتھ باسمتی چاول۔",
+      "price": 450,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "peas",
+        "pilau",
+        "vegetarian"
+      ],
+      "art": "rice"
+    },
+    {
+      "id": "tandoori-naan",
+      "category": "breads",
+      "name": "Tandoori Naan",
+      "nameUr": "تندوری نان",
+      "description": "Fresh from the clay oven.",
+      "descriptionUr": "تندور سے تازہ۔",
+      "price": 60,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "roti",
+        "bread"
+      ],
+      "art": "bread"
+    },
+    {
+      "id": "garlic-naan",
+      "category": "breads",
+      "name": "Garlic Naan",
+      "nameUr": "گارلک نان",
+      "description": "Brushed with butter, garlic and coriander.",
+      "descriptionUr": "مکھن، لہسن اور دھنیے والا نان۔",
+      "price": 120,
+      "veg": true,
+      "spicy": 0,
+      "popular": true,
+      "keywords": [
+        "lehsan",
+        "bread"
+      ],
+      "art": "bread"
+    },
+    {
+      "id": "roghni-naan",
+      "category": "breads",
+      "name": "Roghni Naan",
+      "nameUr": "روغنی نان",
+      "description": "Soft naan topped with sesame seeds.",
+      "descriptionUr": "تل والا نرم نان۔",
+      "price": 90,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "sesame",
+        "bread"
+      ],
+      "art": "bread"
+    },
+    {
+      "id": "paratha",
+      "category": "breads",
+      "name": "Desi Ghee Paratha",
+      "nameUr": "دیسی گھی پراٹھا",
+      "description": "Layered whole wheat paratha cooked in desi ghee.",
+      "descriptionUr": "دیسی گھی میں بنا تہہ دار آٹے کا پراٹھا۔",
+      "price": 110,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "parontha",
+        "bread"
+      ],
+      "art": "bread"
+    },
+    {
+      "id": "kheer",
+      "category": "desserts",
+      "name": "Kheer",
+      "nameUr": "کھیر",
+      "description": "Slow-cooked rice pudding with cardamom and pistachio.",
+      "descriptionUr": "الائچی اور پستے والی آہستہ آنچ پر پکی کھیر۔",
+      "price": 320,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "pudding",
+        "meetha"
+      ],
+      "art": "sweet"
+    },
+    {
+      "id": "gulab-jamun",
+      "category": "desserts",
+      "name": "Gulab Jamun",
+      "nameUr": "گلاب جامن",
+      "description": "Two warm gulab jamun in light syrup.",
+      "descriptionUr": "ہلکے شیرے میں دو گرم گلاب جامن۔",
+      "price": 250,
+      "veg": true,
+      "spicy": 0,
+      "popular": true,
+      "keywords": [
+        "meetha",
+        "sweet"
+      ],
+      "art": "sweet"
+    },
+    {
+      "id": "gajar-halwa",
+      "category": "desserts",
+      "name": "Gajar ka Halwa",
+      "nameUr": "گاجر کا حلوہ",
+      "description": "Warm carrot halwa with khoya. A winter special.",
+      "descriptionUr": "کھوئے کے ساتھ گرم گاجر کا حلوہ۔ سردیوں کا خاص۔",
+      "price": 380,
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "carrot",
+        "meetha"
+      ],
+      "art": "sweet"
+    },
+    {
+      "id": "doodh-patti",
+      "category": "drinks",
+      "name": "Doodh Patti Chai",
+      "nameUr": "دودھ پتی چائے",
+      "description": "Strong tea boiled in milk.",
+      "descriptionUr": "دودھ میں پکی کڑک چائے۔",
+      "price": 150,
+      "veg": true,
+      "spicy": 0,
+      "popular": true,
+      "keywords": [
+        "tea",
+        "chai"
+      ],
+      "art": "cup"
+    },
+    {
+      "id": "mint-margarita",
+      "category": "drinks",
+      "name": "Mint Margarita",
+      "nameUr": "منٹ مارگریٹا",
+      "description": "Frozen mint and lemon cooler.",
+      "descriptionUr": "پودینے اور لیموں کا ٹھنڈا مشروب۔",
+      "price": 380,
+      "veg": true,
+      "spicy": 0,
+      "popular": true,
+      "keywords": [
+        "podina",
+        "lemonade"
+      ],
+      "art": "glass"
+    },
+    {
+      "id": "lassi",
+      "category": "drinks",
+      "name": "Lassi",
+      "nameUr": "لسی",
+      "description": "Thick yoghurt drink, sweet or salted.",
+      "descriptionUr": "گاڑھی دہی کی لسی، میٹھی یا نمکین۔",
+      "options": [
+        {
+          "id": "sweet",
+          "name": "Sweet",
+          "nameUr": "میٹھی",
+          "price": 280
+        },
+        {
+          "id": "salted",
+          "name": "Salted",
+          "nameUr": "نمکین",
+          "price": 250
+        }
+      ],
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "yogurt",
+        "yoghurt"
+      ],
+      "art": "glass"
+    },
+    {
+      "id": "soft-drink",
+      "category": "drinks",
+      "name": "Soft Drink",
+      "nameUr": "سافٹ ڈرنک",
+      "description": "Chilled bottle.",
+      "descriptionUr": "ٹھنڈی بوتل۔",
+      "options": [
+        {
+          "id": "regular",
+          "name": "Regular (345 ml)",
+          "nameUr": "ریگولر (345 ملی لیٹر)",
+          "price": 120
+        },
+        {
+          "id": "large",
+          "name": "Large (1.5 litre)",
+          "nameUr": "بڑی (1.5 لیٹر)",
+          "price": 300
+        }
+      ],
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "cold drink",
+        "soda"
+      ],
+      "art": "glass"
+    },
+    {
+      "id": "mineral-water",
+      "category": "drinks",
+      "name": "Mineral Water",
+      "nameUr": "منرل واٹر",
+      "description": "Chilled bottled water.",
+      "descriptionUr": "ٹھنڈا بوتل کا پانی۔",
+      "options": [
+        {
+          "id": "small",
+          "name": "Small (500 ml)",
+          "nameUr": "چھوٹی (500 ملی لیٹر)",
+          "price": 80
+        },
+        {
+          "id": "large",
+          "name": "Large (1.5 litre)",
+          "nameUr": "بڑی (1.5 لیٹر)",
+          "price": 150
+        }
+      ],
+      "veg": true,
+      "spicy": 0,
+      "popular": false,
+      "keywords": [
+        "pani",
+        "water"
+      ],
+      "art": "glass"
+    }
+  ]
+}

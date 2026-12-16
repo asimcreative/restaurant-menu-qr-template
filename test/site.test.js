@@ -241,7 +241,7 @@ test('menu data is consistent', () => {
 
 test('no tool or vendor names that do not belong in the template', () => {
   // Built from pieces so this file does not match itself.
-  const words = [['Cla', 'ude'], ['Anthr', 'opic'], ['Chat', 'GPT'], ['Ope', 'nAI'], ['Co', 'dex'], ['Copi', 'lot'], ['Gem', 'ini'], ['gener', 'ated']]
+  const words = [['Cla', 'ude'], ['Anthr', 'opic'], ['Chat', 'G', 'PT'], ['Ope', 'nAI'], ['Co', 'dex'], ['Copi', 'lot'], ['Gem', 'ini'], ['gener', 'ated']]
     .map((parts) => parts.join(''));
   const pattern = new RegExp(`\\b(${words.join('|')})\\b|\\bA${'I'}\\b|\\bG${'PT'}`, 'i');
   let tracked;

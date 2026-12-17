@@ -111,12 +111,16 @@ test('nothing is loaded from another origin', () => {
   assert.deepEqual(problems, []);
 });
 
-test('absolute links only point to the author site, the repository, the demo and WhatsApp', () => {
+test('absolute links only point to the author site and profiles, the repository, the demo, WhatsApp and structured data', () => {
   const allowed = [
     /^https:\/\/www\.asimsaleem\.dev\/?$/,
     /^https:\/\/github\.com\/asimcreative\/restaurant-menu-qr-template\/?$/,
     /^https:\/\/asimcreative\.github\.io\/restaurant-menu-qr-template\//,
     /^https:\/\/wa\.me\/\d*$/,
+    /^https:\/\/schema\.org$/,
+    /^https:\/\/opensource\.org\/licenses\/MIT$/,
+    /^https:\/\/github\.com\/asimcreative$/,
+    /^https:\/\/www\.linkedin\.com\/in\/asimcreative$/,
     /^http:\/\/www\.w3\.org\/2000\/svg/,
   ];
   for (const file of htmlFiles) {

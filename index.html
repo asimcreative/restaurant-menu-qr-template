@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>QR Code Restaurant Menu Template with WhatsApp Ordering</title>
-  <meta name="description" content="Free QR code digital menu template for restaurants in HTML, CSS and JS: search, veg and spicy filters, cart, WhatsApp ordering, English and Urdu, PKR prices.">
+  <meta name="description" content="Free QR code menu template for restaurants in HTML, CSS and JS: search, veg and spicy filters, cart, WhatsApp ordering, English and Urdu, PKR prices.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://asimcreative.github.io/restaurant-menu-qr-template/">
   <meta name="author" content="Muhammad Asim Saleem">
@@ -19,6 +19,74 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Digital restaurant menu on a phone with category tabs, dish cards and a WhatsApp order button">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Restaurant Menu QR Template",
+  "alternateName": "QR code digital menu template with WhatsApp ordering",
+  "url": "https://asimcreative.github.io/restaurant-menu-qr-template/",
+  "description": "Free, open-source QR code digital menu template for restaurants in plain HTML, CSS and JavaScript: category tabs, search, veg and spicy filters, cart, order on WhatsApp, English and Urdu (RTL), PKR prices and printable table QR cards.",
+  "image": "https://asimcreative.github.io/restaurant-menu-qr-template/assets/img/og-image.png",
+  "codeRepository": "https://github.com/asimcreative/restaurant-menu-qr-template",
+  "programmingLanguage": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev",
+    "sameAs": [
+      "https://github.com/asimcreative",
+      "https://www.linkedin.com/in/asimcreative"
+    ]
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do guests need an app to open the menu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The menu is a web page. The camera app on most phones opens QR codes directly, and the order opens in WhatsApp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the restaurant need a server or database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a static site. Orders arrive as WhatsApp messages on the number you set, so there is nothing to host apart from the files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I change dishes and prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Edit data/menu.json and upload it again. The printed QR cards do not change, because they only hold the menu address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it outside Pakistan or without Urdu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Change the currency format, the WhatsApp number and the menu. The Urdu strings can be removed or replaced with another language."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/menu.css">
@@ -106,6 +174,30 @@
           </div>
         </dl>
         <p class="prices-note" data-i18n="pricesNote">Prices are in Pakistani rupees and include tax.</p>
+      </section>
+
+      <section class="about-template" aria-labelledby="about-heading" lang="en" dir="ltr">
+        <h2 id="about-heading">About this template</h2>
+        <p>This is a free, open-source QR code restaurant menu template in plain HTML, CSS and JavaScript, built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. Guests scan the table QR code, browse and search the menu in English or Urdu, add dishes and send the order to the restaurant on WhatsApp. The restaurant on this page is fictional. Get the code on <a href="https://github.com/asimcreative/restaurant-menu-qr-template">GitHub</a> (MIT licence).</p>
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Do guests need an app to open the menu?</h3>
+            <p>No. The menu is a web page. The camera app on most phones opens QR codes directly, and the order opens in WhatsApp.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does the restaurant need a server or database?</h3>
+            <p>No. It is a static site. Orders arrive as WhatsApp messages on the number you set, so there is nothing to host apart from the files.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I change dishes and prices?</h3>
+            <p>Edit <code>data/menu.json</code> and upload it again. The printed QR cards do not change, because they only hold the menu address.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I use it outside Pakistan or without Urdu?</h3>
+            <p>Yes. Change the currency format, the WhatsApp number and the menu. The Urdu strings can be removed or replaced with another language.</p>
+          </div>
+        </div>
       </section>
     </div>
   </main>

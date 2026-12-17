@@ -8,8 +8,7 @@ A free, mobile-first **QR code digital menu for restaurants, cafes and dhabas** 
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D8%B1%D8%AF%D9%88-0f7a43.svg)
 [![CI](https://github.com/asimcreative/restaurant-menu-qr-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/restaurant-menu-qr-template/actions/workflows/ci.yml)
 
-**Live demo:** <https://asimcreative.github.io/restaurant-menu-qr-template/>
-**Table card demo:** <https://asimcreative.github.io/restaurant-menu-qr-template/qr-card.html>
+**Live demo:** <https://asimcreative.github.io/restaurant-menu-qr-template/> **Table card demo:** <https://asimcreative.github.io/restaurant-menu-qr-template/qr-card.html>
 
 ![QR code restaurant menu template on a phone with category tabs, dish cards and Urdu text](assets/img/og-image.png)
 
@@ -159,23 +158,17 @@ npm test
 
 ## FAQ
 
-**Do guests need an app?**
-No. The menu is a web page. The camera app on most phones opens QR codes directly, and the order opens in WhatsApp, which most guests already have.
+**Do guests need an app?** No. The menu is a web page. The camera app on most phones opens QR codes directly, and the order opens in WhatsApp, which most guests already have.
 
-**Does the restaurant need a server or database?**
-No. It is a static site. Orders arrive as WhatsApp messages on the number you set, so there is nothing to host apart from the files.
+**Does the restaurant need a server or database?** No. It is a static site. Orders arrive as WhatsApp messages on the number you set, so there is nothing to host apart from the files.
 
-**Can I use WhatsApp Business?**
-Yes. Put your WhatsApp Business number in `whatsapp`. The message arrives like any other chat, so you can label it, reply with a confirmation or forward it to the kitchen.
+**Can I use WhatsApp Business?** Yes. Put your WhatsApp Business number in `whatsapp`. The message arrives like any other chat, so you can label it, reply with a confirmation or forward it to the kitchen.
 
-**How do I update prices?**
-Edit `data/menu.json` and upload it again. The printed QR cards do not change, because they only hold the menu address.
+**How do I update prices?** Edit `data/menu.json` and upload it again. The printed QR cards do not change, because they only hold the menu address.
 
-**Will the Urdu look right without a web font?**
-It uses the fonts already on the device. Phones and computers include fonts for Urdu script, and many include a Nastaliq font, which the menu prefers. If you want one font everywhere, add a self-hosted `@font-face` in `base.css` and put it first in `--font-urdu`.
+**Will the Urdu look right without a web font?** It uses the fonts already on the device. Phones and computers include fonts for Urdu script, and many include a Nastaliq font, which the menu prefers. If you want one font everywhere, add a self-hosted `@font-face` in `base.css` and put it first in `--font-urdu`.
 
-**Can I use it for a cafe, bakery or food truck outside Pakistan?**
-Yes. Change the currency format in `assets/js/lib/i18n.js` (`currency` key), the WhatsApp number and the menu. The Urdu strings can be removed or replaced with another language.
+**Can I use it for a cafe, bakery or food truck outside Pakistan?** Yes. Change the currency format in `assets/js/lib/i18n.js` (`currency` key), the WhatsApp number and the menu. The Urdu strings can be removed or replaced with another language.
 
 ## Contributing
 

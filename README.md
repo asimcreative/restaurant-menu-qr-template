@@ -6,6 +6,7 @@ A free, mobile-first **QR code digital menu for restaurants, cafes and dhabas** 
 ![No dependencies](https://img.shields.io/badge/runtime%20dependencies-0-1d7a3a.svg)
 ![HTML CSS JS](https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS-8a5a00.svg)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D8%B1%D8%AF%D9%88-0f7a43.svg)
+[![CI](https://github.com/asimcreative/restaurant-menu-qr-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/restaurant-menu-qr-template/actions/workflows/ci.yml)
 
 **Live demo:** <https://asimcreative.github.io/restaurant-menu-qr-template/>
 **Table card demo:** <https://asimcreative.github.io/restaurant-menu-qr-template/qr-card.html>
@@ -37,7 +38,7 @@ cd restaurant-menu-qr-template
 npm start
 ```
 
-Open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scripts/serve.mjs`, Node 18+, no dependencies) that also serves `404.html` for unknown paths, like GitHub Pages does. Use `PORT=5000 npm start` for another port.
+Open <http://127.0.0.1:8080/>. `npm start` runs a tiny static server (`scripts/serve.mjs`, no dependencies) that also serves `404.html` for unknown paths, like GitHub Pages does. Use `PORT=5000 npm start` for another port.
 
 Any static host works: GitHub Pages, Netlify, cPanel shared hosting, nginx or `python -m http.server`. Opening `index.html` straight from disk (`file://`) shows a message instead of the menu, because browsers block `fetch()` and ES modules there.
 

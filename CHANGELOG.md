@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- WhatsApp number: `+92 0300 0000000` (the leading 0 kept after the country code) is now turned into `923000000000`. Before, the 0 stayed in and every order link opened a chat with a number that does not exist.
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixed

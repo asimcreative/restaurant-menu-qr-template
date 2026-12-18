@@ -28,6 +28,8 @@ test('normalizeWhatsAppNumber handles Pakistani formats', () => {
   assert.equal(normalizeWhatsAppNumber('0092-300-0000000'), '923000000000');
   assert.equal(normalizeWhatsAppNumber('300-0000000'), '923000000000');
   assert.equal(normalizeWhatsAppNumber('923000000000'), '923000000000');
+  assert.equal(normalizeWhatsAppNumber('+92 0300 0000000'), '923000000000');
+  assert.equal(normalizeWhatsAppNumber('0092 0300 0000000'), '923000000000');
   assert.equal(normalizeWhatsAppNumber('+44 20 0000 0000'), '442000000000');
   assert.equal(normalizeWhatsAppNumber('12345'), '');
   assert.equal(normalizeWhatsAppNumber(undefined), '');

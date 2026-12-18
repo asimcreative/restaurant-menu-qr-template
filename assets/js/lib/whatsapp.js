@@ -7,11 +7,13 @@ export const MAX_NAME = 60;
 export const MAX_NOTES = 300;
 
 // Accepts Pakistani numbers in the usual shapes and returns the digits wa.me wants:
-// "0300 0000000", "+92 300 0000000", "0092-300-0000000" -> "923000000000".
+// "0300 0000000", "+92 300 0000000", "0092-300-0000000", "+92 0300 0000000" -> "923000000000".
 // Numbers from other countries are kept as given (digits only). Returns '' if unusable.
 export function normalizeWhatsAppNumber(input) {
   let digits = String(input ?? '').replace(/\D/g, '');
   if (digits.startsWith('00')) digits = digits.slice(2);
+  // "+92 0300 0000000": the trunk 0 is not dialled after the country code.
+  if (/^9203\d{9}$/.test(digits)) digits = `92${digits.slice(3)}`;
   if (/^03\d{9}$/.test(digits)) digits = `92${digits.slice(1)}`;
   if (/^3\d{9}$/.test(digits)) digits = `92${digits}`;
   return digits.length >= 8 && digits.length <= 15 ? digits : '';

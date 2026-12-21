@@ -7,7 +7,7 @@ import { initThemeToggle } from './theme.js';
 import { t, tn, formatPrice, localized, dirOf, normalizeLang, pricesNote } from './lib/i18n.js';
 import { filterItems, groupByCategory, isFiltering } from './lib/search.js';
 import {
-  emptyCart, addToCart, setQuantity, removeLine, priceCart, sanitizeCart, parseTable,
+  emptyCart, addToCart, setQuantity, removeLine, priceCart, sanitizeCart, parseTable, isUnknownTable,
   startingPrice, hasOptions, unitPrice, clampQty, itemCount, lineKey, MAX_QTY,
 } from './lib/cart.js';
 import { buildOrderMessage, whatsappUrl, normalizeWhatsAppNumber } from './lib/whatsapp.js';
@@ -44,6 +44,7 @@ const el = {
   sendOrder: $('#send-order'),
   preview: $('#message-preview'),
   table: $('#order-table'),
+  tableHint: $('#order-table-hint'),
   name: $('#order-name'),
   notes: $('#order-notes'),
   toast: $('#toast'),
@@ -526,14 +527,32 @@ for (const [field, input] of [['table', el.table], ['name', el.name], ['notes', 
   input.addEventListener('input', () => {
     state.details[field] = input.value;
     saveDetails();
-    if (field === 'table') updateTableBadge();
+    if (field === 'table') {
+      updateTableBadge();
+      // Do not complain while the guest is still typing, but clear a fixed error at once.
+      if (!tableIsUnknown()) updateTableError();
+    }
     updateMessage();
   });
 }
 
-el.table.addEventListener('change', () => {
-  const table = parseTable(el.table.value, state.menu.restaurant.tables);
-  el.table.toggleAttribute('aria-invalid', el.table.value.trim() !== '' && !table);
+const tableIsUnknown = () => isUnknownTable(state.details.table, state.menu.restaurant.tables);
+
+function updateTableError() {
+  const unknown = tableIsUnknown();
+  if (unknown) el.table.setAttribute('aria-invalid', 'true');
+  else el.table.removeAttribute('aria-invalid');
+  el.tableHint.textContent = unknown ? t(state.lang, 'tableUnknown', { max: state.menu.restaurant.tables }) : t(state.lang, 'tableHint');
+}
+
+el.table.addEventListener('change', updateTableError);
+
+// Without this, an order from "table 30" of 24 would be sent as takeaway.
+el.sendOrder.addEventListener('click', (event) => {
+  if (!tableIsUnknown()) return;
+  event.preventDefault();
+  updateTableError();
+  el.table.focus();
 });
 
 function updateTableBadge() {
@@ -561,6 +580,7 @@ function setLang(lang) {
   translatePage();
   renderMenu();
   updateTableBadge();
+  updateTableError();
   if (el.itemDialog.open && state.item) fillItemDialog();
 }
 

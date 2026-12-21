@@ -130,3 +130,9 @@ export function parseTable(value, maxTables = 999) {
   if (number < 1 || number > maxTables) return '';
   return String(number);
 }
+
+// True when the guest typed something that is not one of the restaurant's tables.
+// Empty is fine: it means takeaway.
+export function isUnknownTable(value, maxTables) {
+  return String(value ?? '').trim() !== '' && parseTable(value, maxTables) === '';
+}

@@ -878,6 +878,15 @@
   font-size: 0.85rem;
 }
 
+.field [aria-invalid="true"] {
+  border-color: var(--primary);
+}
+
+.field [aria-invalid="true"] ~ .hint {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .preview summary {
   min-height: 2.75rem;
   padding-block: 0.6rem;

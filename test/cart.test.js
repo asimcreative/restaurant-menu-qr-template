@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   MAX_QTY, emptyCart, lineKey, clampQty, unitPrice, startingPrice, addToCart, setQuantity,
-  removeLine, itemCount, computeTax, priceCart, sanitizeCart, parseTable,
+  removeLine, itemCount, computeTax, priceCart, sanitizeCart, parseTable, isUnknownTable,
 } from '../assets/js/lib/cart.js';
 
 const menu = {
@@ -157,4 +157,14 @@ test('parseTable accepts table numbers in range, including Urdu digits', () => {
   assert.equal(parseTable('', 24), '');
   assert.equal(parseTable(null), '');
   assert.equal(parseTable('-3'), '');
+});
+
+test('isUnknownTable flags typed numbers that are not a table, but not an empty field', () => {
+  assert.equal(isUnknownTable('30', 24), true);
+  assert.equal(isUnknownTable('0', 24), true);
+  assert.equal(isUnknownTable('A4', 24), true);
+  assert.equal(isUnknownTable('24', 24), false);
+  assert.equal(isUnknownTable('۱۲', 24), false);
+  assert.equal(isUnknownTable('  ', 24), false);
+  assert.equal(isUnknownTable(undefined, 24), false);
 });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LANGS, STRINGS, normalizeLang, dirOf, interpolate, t, tn, groupDigits, formatPrice, localized } from '../assets/js/lib/i18n.js';
+import { LANGS, STRINGS, normalizeLang, dirOf, interpolate, t, tn, groupDigits, formatPrice, localized, pricesNote } from '../assets/js/lib/i18n.js';
 
 test('every language has exactly the same keys as English', () => {
   const english = Object.keys(STRINGS.en).sort();
@@ -78,4 +78,11 @@ test('localized reads the Urdu field with an English fallback', () => {
   assert.equal(localized(item, 'name', 'en'), 'Chicken Tikka');
   assert.equal(localized(item, 'description', 'ur'), 'Grilled');
   assert.equal(localized(null, 'name', 'en'), '');
+});
+
+test('pricesNote only says tax is included when no tax line is added', () => {
+  assert.equal(pricesNote('en', 0), 'Prices are in Pakistani rupees and include tax.');
+  assert.equal(pricesNote('en', undefined), pricesNote('en', 0));
+  assert.equal(pricesNote('en', 16), 'Prices are in Pakistani rupees. 16% tax is added to the order.');
+  assert.ok(pricesNote('ur', 16).includes('16٪'));
 });

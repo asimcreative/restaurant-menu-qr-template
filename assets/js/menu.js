@@ -4,7 +4,7 @@
 
 import { loadMenu, showLoadError } from './data.js';
 import { initThemeToggle } from './theme.js';
-import { t, tn, formatPrice, localized, dirOf, normalizeLang } from './lib/i18n.js';
+import { t, tn, formatPrice, localized, dirOf, normalizeLang, pricesNote } from './lib/i18n.js';
 import { filterItems, groupByCategory, isFiltering } from './lib/search.js';
 import {
   emptyCart, addToCart, setQuantity, removeLine, priceCart, sanitizeCart, parseTable,
@@ -109,6 +109,7 @@ function translatePage() {
   el.langToggle.dir = dirOf(otherLang());
   if (menu) {
     for (const node of $$('[data-field]')) node.textContent = localized(menu.restaurant, node.dataset.field, lang);
+    $('.prices-note').textContent = pricesNote(lang, menu.restaurant.taxPercent);
   }
   updateThemeButton();
   root.classList.remove('lang-pending');

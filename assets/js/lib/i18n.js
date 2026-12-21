@@ -66,6 +66,7 @@ export const STRINGS = {
     added: '{name} added to your order',
     orderNote: 'Your order opens in WhatsApp as a message. Send it and a waiter will confirm.',
     pricesNote: 'Prices are in Pakistani rupees and include tax.',
+    pricesNoteTax: 'Prices are in Pakistani rupees. {rate}% tax is added to the order.',
     infoHeading: 'Visit us',
     hours: 'Hours',
     address: 'Address',
@@ -140,6 +141,7 @@ export const STRINGS = {
     added: '{name} آپ کے آرڈر میں شامل ہو گیا',
     orderNote: 'آپ کا آرڈر واٹس ایپ پیغام کی صورت میں کھلے گا۔ اسے بھیج دیں، ویٹر تصدیق کرے گا۔',
     pricesNote: 'قیمتیں پاکستانی روپے میں ہیں اور ٹیکس شامل ہے۔',
+    pricesNoteTax: 'قیمتیں پاکستانی روپے میں ہیں۔ آرڈر پر {rate}٪ ٹیکس الگ لگے گا۔',
     infoHeading: 'ہم سے ملیں',
     hours: 'اوقات',
     address: 'پتہ',
@@ -199,6 +201,13 @@ export function groupDigits(amount) {
 // "Rs 1,250" in English and "1,250 روپے" in Urdu.
 export function formatPrice(amount, lang) {
   return t(lang, 'currency', { amount: groupDigits(amount) });
+}
+
+// The note under the menu. Menu prices include tax unless a tax line is added
+// to the order (taxPercent in data/menu.json).
+export function pricesNote(lang, taxPercent) {
+  const rate = Number(taxPercent) || 0;
+  return rate > 0 ? t(lang, 'pricesNoteTax', { rate }) : t(lang, 'pricesNote');
 }
 
 // Reads a translated field from menu data: localized(item, 'name', 'ur') returns

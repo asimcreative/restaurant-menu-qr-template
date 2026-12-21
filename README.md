@@ -75,7 +75,7 @@ Edit the `restaurant` block at the top of `data/menu.json`:
 ```
 
 - `whatsapp`: the number that receives orders, in international format without `+` (`0300 1234567` becomes `923001234567`). Local formats like `0300 1234567`, `+92 300 1234567` or `+92 0300 1234567` also work.
-- `taxPercent`: leave `0` when menu prices already include tax. Set it (for example `16`) to add a tax line to the order and the message.
+- `taxPercent`: leave `0` when menu prices already include tax. Set it (for example `16`) to add a tax line to the order and the message; the note under the menu then says the tax is added instead of included.
 - `tables`: the highest table number. `?table=` values above it are ignored.
 - `phone`: shown under "Visit us" as a tap-to-call link.
 

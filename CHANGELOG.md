@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- Tax note: with `taxPercent` set, the page added a tax line to the order but still told guests that prices "include tax". The note now says how much tax is added, in English and Urdu.
 - WhatsApp number: `+92 0300 0000000` (the leading 0 kept after the country code) is now turned into `923000000000`. Before, the 0 stayed in and every order link opened a chat with a number that does not exist.
 
 ## 1.0.1 - 2026-12-16

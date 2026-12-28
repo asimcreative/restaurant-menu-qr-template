@@ -151,6 +151,8 @@ test('parseTable accepts table numbers in range, including Urdu digits', () => {
   assert.equal(parseTable('7', 24), '7');
   assert.equal(parseTable(' 07 ', 24), '7');
   assert.equal(parseTable('۱۲', 24), '12');
+  assert.equal(parseTable('١٢', 24), '12', 'Arabic-Indic digits, as on an Arabic keyboard');
+  assert.equal(isUnknownTable('٧', 24), false);
   assert.equal(parseTable('0', 24), '');
   assert.equal(parseTable('25', 24), '');
   assert.equal(parseTable('7a', 24), '');

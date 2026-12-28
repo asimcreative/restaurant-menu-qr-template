@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
+### Security
+
+- The local preview server (`npm start`, `scripts/serve.mjs`) served hidden files such as `/.git/config` and `/.git/HEAD`, also when the dot was hidden behind an encoded backslash (`/%5C.git%5Cconfig`). Any path with a segment that starts with a dot now gets 404. The server already listened on 127.0.0.1 only, so this was reachable from the same machine, not the network.
+
 ### Fixed
 
 - Table number: digits typed on an Arabic keyboard (`٧`, `١٢`) were refused as "not a table", although Urdu digits (`۷`) and the search box already accepted them. They are now read as table numbers.

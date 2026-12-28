@@ -124,7 +124,10 @@ export function sanitizeCart(raw, menu) {
 // Table numbers come from the QR code URL (?table=7) or the order form.
 // Returns the number as a string, or '' when it is missing or out of range.
 export function parseTable(value, maxTables = 999) {
-  const text = String(value ?? '').trim().replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+  const text = String(value ?? '')
+    .trim()
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
   if (!/^\d{1,3}$/.test(text)) return '';
   const number = Number(text);
   if (number < 1 || number > maxTables) return '';
